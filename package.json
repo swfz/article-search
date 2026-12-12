@@ -45,7 +45,7 @@
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   },
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.27.0",
   "resolutions": {
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0"
