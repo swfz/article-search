@@ -1,0 +1,55 @@
+name: production smoke
+
+# 本番(Cloudflare Pages)の外形監視。定期的に本番サイトを開いて実データで検索し、
+# 失敗したら既存の SLACK_WEBHOOK_URL へ通知する。手動実行は Actions → production smoke → Run workflow
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      query:
+        description: "検索語の上書き。ヒットしない語を入れると通知経路の確認(意図的な失敗)に使える"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          run_install: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: smoke
+        env:
+          SMOKE_QUERY: ${{ inputs.query }}
+        run: pnpm test:smoke
+      - name: upload trace
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: smoke-test-results
+          path: test-results/
+          retention-days: 7
+      - name: notify Slack
+        if: failure()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          jq -n --arg text ":rotating_light: article-search 本番スモークチェック失敗 (https://article-search.pages.dev)\n${RUN_URL}" '{text: $text}' \
+            | curl -sS --fail -X POST -H 'Content-Type: application/json' --data @- "$SLACK_WEBHOOK_URL"
