@@ -181,6 +181,8 @@ exports[`Search > Search Queryの変化に伴い結果件数が変化するか�
     >
       <svg
         class="ais-PoweredBy-logo"
+        height="1.2em"
+        style="width: auto;"
         viewBox="0 0 572 64"
       >
         <path
@@ -5046,6 +5048,8 @@ export const handlers = [
     >
       <svg
         class="ais-PoweredBy-logo"
+        height="1.2em"
+        style="width: auto;"
         viewBox="0 0 572 64"
       >
         <path
@@ -7736,6 +7740,8 @@ DXCore バージョン …
     >
       <svg
         class="ais-PoweredBy-logo"
+        height="1.2em"
+        style="width: auto;"
         viewBox="0 0 572 64"
       >
         <path
@@ -9187,6 +9193,8 @@ export async function getWorkflowRun …
     >
       <svg
         class="ais-PoweredBy-logo"
+        height="1.2em"
+        style="width: auto;"
         viewBox="0 0 572 64"
       >
         <path
@@ -9384,6 +9392,8 @@ exports[`Search > Search Show Moreのテスト 1`] = `
     >
       <svg
         class="ais-PoweredBy-logo"
+        height="1.2em"
+        style="width: auto;"
         viewBox="0 0 572 64"
       >
         <path
@@ -14249,6 +14259,8 @@ export const handlers = [
     >
       <svg
         class="ais-PoweredBy-logo"
+        height="1.2em"
+        style="width: auto;"
         viewBox="0 0 572 64"
       >
         <path
@@ -21570,6 +21582,8 @@ export const handlers = [
     >
       <svg
         class="ais-PoweredBy-logo"
+        height="1.2em"
+        style="width: auto;"
         viewBox="0 0 572 64"
       >
         <path
