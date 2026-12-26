@@ -30,7 +30,7 @@ pnpm lint         # ESLint
 pnpm lint:format  # Prettierの差分確認
 pnpm typecheck    # TypeScriptの型検査
 pnpm test         # MSWを使うVitest一式
-pnpm test:coverage # Vitest一式＋カバレッジ計測(lines 70%未満で失敗。閾値は vitest.config.ts)
+pnpm test:coverage # Vitest一式＋カバレッジ計測(lines 90%未満で失敗。閾値は vitest.config.ts)
 pnpm test:e2e     # Playwright の e2e。pnpm dev(MSW 有効)を起動して e2e/ を実行する。初回は pnpm exec playwright install chromium が必要
 ```
 
