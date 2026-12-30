@@ -11,7 +11,7 @@ export default defineConfig({
       provider: "v8",
       include: ["pages/**", "mocks/**"],
       exclude: ["mocks/json/**", "__tests__/**"],
-      thresholds: { lines: 70 },
+      thresholds: { lines: 90 },
     },
   },
 });

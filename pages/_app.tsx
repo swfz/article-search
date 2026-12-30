@@ -4,7 +4,7 @@ import { logger } from "../lib/logger";
 
 if (process.env.NEXT_PUBLIC_API_MOCKING === "enabled") {
   logger.info("msw enabled");
-  require("../mocks");
+  void import("../mocks");
 }
 
 function MyApp({ Component, pageProps }: AppProps) {
